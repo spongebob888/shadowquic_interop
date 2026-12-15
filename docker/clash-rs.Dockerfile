@@ -11,7 +11,7 @@ WORKDIR /src
 RUN CLASH_GIT_REF="refs/heads/${CLASH_RS_REF}" \
     CLASH_GIT_SHA="$(git rev-parse HEAD)" \
     cargo build --release --locked --package clash-rs \
-    --no-default-features --features standard,aws-lc-rs
+    --no-default-features --features standard
 
 FROM debian:bookworm-slim
 RUN apt-get update \
